@@ -55,118 +55,70 @@
 </head>
 <body>
 
-<!-- 1. Gancho -->
+<!-- 1. Gancho: o problema -->
 <section class="slide" id="s1">
-  <div class="kicker">Uma história real</div>
-  <h1>Meu gato derrubou meu PC.</h1>
-  <p class="lead">Desde então ele reinicia sozinho. Placa-mãe ou fonte? Para descobrir, construí uma <b class="teal">caixa-preta</b> para ele.</p>
-  <svg class="trace" style="top:880px" height="300" viewBox="0 0 1080 300" fill="none">
-    <path d="M0,150 L380,150 L412,96 L446,214 L480,48 L508,170 L526,150 L820,150 C870,150 890,170 920,200 L960,240 L1080,240" stroke="#2dd4bf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="960" cy="240" r="14" fill="#fb7185"/>
-  </svg>
-  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="swipe">Arraste →</span></footer>
-</section>
-
-<!-- 2. Problema -->
-<section class="slide" id="s2">
-  <div class="kicker">O problema</div>
-  <h2>O Windows só diz que o PC desligou.<br><span class="rose">Não diz por quê.</span></h2>
-  <div class="card" style="margin-top:72px; font-family:var(--mono)">
+  <div class="kicker">Caixa-Preta</div>
+  <h1>Seu PC desliga sozinho?</h1>
+  <p class="lead">O Windows registra que ele caiu, mas <b class="rose">não diz por quê</b>.</p>
+  <div class="card" style="margin-top:64px; font-family:var(--mono)">
     <div style="display:flex; justify-content:space-between; align-items:center; font-size:28px; color:var(--muted)">
       <span>Log de Eventos · Sistema</span><span class="tag rose">Crítico</span>
     </div>
     <div style="font-size:44px; font-weight:700; margin-top:34px">Kernel-Power 41</div>
     <div style="font-size:30px; line-height:1.5; color:#d4d4d4; margin-top:20px">O sistema foi reinicializado sem ter sido desligado corretamente antes.</div>
   </div>
-  <p class="lead">Sem saber as tensões e as temperaturas no segundo da queda, o resto é chute.</p>
-  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="page">2/8</span></footer>
+  <svg class="trace" style="top:1010px" height="160" viewBox="0 0 1080 160" fill="none">
+    <path d="M0,80 L380,80 L412,26 L446,144 L480,8 L508,100 L526,80 L820,80 C870,80 890,100 920,120 L960,140 L1080,140" stroke="#2dd4bf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="960" cy="140" r="14" fill="#fb7185"/>
+  </svg>
+  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="swipe">Arraste →</span></footer>
 </section>
 
-<!-- 3. A ideia -->
-<section class="slide" id="s3">
-  <div class="kicker">A ideia</div>
-  <h2>Como o gravador de voo de um avião.</h2>
+<!-- 2. Como funciona -->
+<section class="slide" id="s2">
+  <div class="kicker">Como funciona</div>
+  <h2>Um gravador de voo para o seu PC.</h2>
   <ul class="list">
-    <li><span class="dot"></span><span>Grava <b>uma vez por segundo</b>: temperaturas, consumo e carga da CPU, memória e discos.</span></li>
-    <li><span class="dot"></span><span>E as tensões da fonte: <b class="teal">+12 V, +5 V e +3,3 V</b>.</span></li>
-    <li><span class="dot"></span><span><b>Não perde os últimos segundos</b> quando a energia cai (SQLite em modo WAL).</span></li>
-    <li><span class="dot"></span><span>Detecta cada desligamento inesperado no Log de Eventos.</span></li>
+    <li><span class="dot"></span><span>Grava <b>uma vez por segundo</b> as temperaturas, o consumo e as tensões da fonte: <b class="teal" style="white-space:nowrap">+12&nbsp;V, +5&nbsp;V e +3,3&nbsp;V</b>.</span></li>
+    <li><span class="dot"></span><span><b>Não perde os últimos segundos</b> quando a energia cai.</span></li>
+    <li><span class="dot"></span><span>Detecta cada desligamento inesperado e <b>aponta a causa provável</b>.</span></li>
+    <li><span class="dot"></span><span><b>Tudo local:</b> sem nuvem, sem conta, sem telemetria.</span></li>
   </ul>
-  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="page">3/8</span></footer>
+  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="page">2/5</span></footer>
 </section>
 
-<!-- 4. A tela da queda -->
-<section class="slide" id="s4">
+<!-- 3. Depois da queda -->
+<section class="slide" id="s3">
   <div class="kicker">Depois da queda</div>
-  <h2>Os 2 minutos antes de desligar, segundo a segundo.</h2>
-  <div style="margin-top:64px; position:relative">
-    <div style="height:563px; border:2px solid var(--line); background:url(../../../src/PcMonitor.Site/public/screens/incident-1600.webp) -200px -63px / 1144px auto no-repeat"></div>
-  </div>
-  <p class="lead" style="font-size:34px; margin-top:36px">Aqui o <b class="rose">+12 V</b> sai da faixa ATX (abaixo de 11,4 V) enquanto a CPU segue fria. <span style="color:var(--muted)">(dados de exemplo)</span></p>
-  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="page">4/8</span></footer>
+  <h2>A causa provável, com as evidências.</h2>
+  <div style="margin-top:64px; height:563px; border:2px solid var(--line); background:url(../../../src/PcMonitor.Site/public/screens/incident-1600.webp) -200px -63px / 1144px auto no-repeat"></div>
+  <p class="lead" style="font-size:36px; margin-top:40px">Fonte, superaquecimento, placa-mãe ou software: mostra o que pesou a favor e contra cada um. Uma pista honesta, não um laudo. <span style="color:var(--muted)">(dados de exemplo)</span></p>
+  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="page">3/5</span></footer>
 </section>
-
-<!-- 5. Diagnóstico -->
-<section class="slide" id="s5">
-  <div class="kicker">O diagnóstico</div>
-  <h2>Uma pista honesta,<br>não um laudo.</h2>
-  <div class="card" style="margin-top:64px">
-    <div style="display:flex; justify-content:space-between; align-items:baseline">
-      <div><div style="font-size:28px; color:var(--muted)">Causa mais provável</div><div style="font-size:60px; font-weight:800; margin-top:6px">Fonte</div></div>
-      <span class="tag teal">Confiança média</span>
-    </div>
-    <div class="bars">
-      <div class="bar"><span>Fonte</span><span class="track"><span class="fill" style="left:50%; width:48%; background:var(--teal)"></span></span><span class="n">+3</span></div>
-      <div class="bar"><span>Placa / alimentação</span><span class="track"><span class="fill" style="left:50%; width:33%; background:var(--teal)"></span></span><span class="n">+2</span></div>
-      <div class="bar"><span>Superaquecimento</span><span class="track"><span class="fill" style="left:34%; width:16%; background:var(--rose)"></span></span><span class="n">−1</span></div>
-      <div class="bar"><span>Software</span><span class="track"><span class="fill" style="left:34%; width:16%; background:var(--rose)"></span></span><span class="n">−1</span></div>
-    </div>
-  </div>
-  <p class="lead" style="font-size:36px">Mostra o que pesou a favor e contra cada hipótese, e o que a análise não consegue separar.</p>
-  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="page">5/8</span></footer>
-</section>
-
-<!-- 6. Mini painel -->
-<section class="slide" id="s6">
+<!-- 4. Mini painel -->
+<section class="slide" id="s4">
   <div class="kicker">No dia a dia</div>
   <h2>Um mini painel sempre à vista.</h2>
-  <p class="lead">Fica no canto da tela, por cima das outras janelas, e <b class="rose">acende em vermelho</b> quando algo sai do normal.</p>
+  <p class="lead">Fica por cima das outras janelas e <b class="rose">acende em vermelho</b> quando algo sai do normal.</p>
   <img class="shot" src="../../../src/PcMonitor.Site/public/screens/mini-804.webp" alt="" style="margin-top:190px">
   <p class="lead" style="font-size:32px; color:var(--muted); margin-top:150px">Também exporta as quedas e o histórico em CSV, Excel e PDF.</p>
-  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="page">6/8</span></footer>
+  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="page">4/5</span></footer>
 </section>
 
-<!-- 7. Por dentro -->
-<section class="slide" id="s7">
-  <div class="kicker">Por dentro</div>
-  <h2>Decisões de que gostei.</h2>
-  <ul class="list">
-    <li><span class="dot"></span><span><b>Três processos com o mínimo de privilégio:</b> só o coletor lê o hardware; o painel apenas lê o banco.</span></li>
-    <li><span class="dot"></span><span><b>Arquitetura em camadas</b> checada por testes, e cada decisão registrada numa ADR.</span></li>
-    <li><span class="dot"></span><span><b>Nada sai da máquina:</b> sem nuvem, sem conta, sem telemetria.</span></li>
-  </ul>
-  <div style="margin-top:72px; display:flex; flex-wrap:wrap; gap:18px; font:700 30px var(--mono)">
-    <span class="tag teal">.NET 10</span><span class="tag teal">Nuxt 4</span><span class="tag teal">SQLite WAL</span><span class="tag teal">WebView2</span><span class="tag teal">LibreHardwareMonitor</span>
-  </div>
-  <footer><span class="brand"><img src="../../../assets/brand/caixa-preta.svg" alt="">Caixa-Preta</span><span class="page">7/8</span></footer>
-</section>
-
-<!-- 8. Chamada -->
-<section class="slide" id="s8">
+<!-- 5. Chamada -->
+<section class="slide" id="s5">
   <img src="../../../assets/brand/caixa-preta.svg" alt="" style="width:160px; height:160px">
-  <h1 style="margin-top:56px">Seu PC também desliga sozinho?</h1>
-  <p class="lead">Testa a Caixa-Preta e me conta o que ela encontrou.</p>
-  <div style="margin-top:72px; font-size:36px; line-height:1.6">
+  <h1 style="margin-top:56px">Testa e me conta o que ela encontrou.</h1>
+  <div style="margin-top:64px; font-size:36px; line-height:1.6">
     <div><b class="teal">Gratuita</b> · <b class="teal">código aberto (MIT)</b> · <b class="teal">Windows 11</b></div>
     <div style="font:700 34px var(--mono); margin-top:40px; color:var(--text)">ogabrielsilva.github.io/<br>caixa-preta-pc-monitor</div>
-    <div style="margin-top:24px; color:var(--muted)">Link no primeiro comentário.<br>Issues e PRs são bem-vindos.</div>
+    <div style="margin-top:24px; color:var(--muted)">Link no primeiro comentário. Feita com .NET 10 e Nuxt 4.</div>
   </div>
   <svg class="trace" style="bottom:150px" height="120" viewBox="0 0 1080 120" fill="none">
     <path d="M0,60 L640,60 L672,20 L706,104 L740,8 L768,80 L786,60 L1080,60" stroke="#2dd4bf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
   </svg>
-  <footer><span class="brand">Gabriel Silva</span><span class="page">8/8</span></footer>
+  <footer><span class="brand">Gabriel Silva</span><span class="page">5/5</span></footer>
 </section>
-
 <script>
   // ?s=N mostra só o slide N (para gerar o PNG de cada um).
   const n = new URLSearchParams(location.search).get('s')
