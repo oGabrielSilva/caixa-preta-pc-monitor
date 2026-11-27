@@ -1,6 +1,6 @@
 # Rascunho: post do LinkedIn para o lançamento da Caixa-Preta
 
-> Rascunho para o dono revisar. Nada foi publicado. O trecho entre `[...]` é para você completar ou apagar.
+> Rascunho para o dono revisar. Nada foi publicado no LinkedIn.
 
 **Formato:** carrossel em PDF (post de documento). Arquivo: [`carrossel/carrossel-caixa-preta.pdf`](carrossel/carrossel-caixa-preta.pdf), com 8 slides de 1080 × 1350; as prévias ficam em `carrossel/png/`. A fonte é [`carrossel/slides.html`](carrossel/slides.html), e `pwsh docs/divulgacao/carrossel/build-carousel.ps1` gera o PDF de novo. No LinkedIn: **Começar publicação → Adicionar documento**, com o título "Caixa-Preta: por que meu PC desliga sozinho". O slide 4 usa dados de exemplo e diz isso.
 
@@ -30,8 +30,6 @@ Algumas decisões de que gostei:
 
 É gratuita e de código aberto (MIT), para Windows 11. Se o seu PC também desliga sozinho, testa e me conta o que ela encontrou. Issues e PRs são bem-vindos.
 
-[O que a Caixa-Preta mostrou no seu caso, se você quiser contar.]
-
 👇 Link no primeiro comentário.
 
 #dotnet #nuxt #opensource #windows #hardware
@@ -54,7 +52,8 @@ Built with .NET 10 and Nuxt 4, with three least-privilege processes, a layered a
 
 - [x] Repositório `oGabrielSilva/caixa-preta-pc-monitor` público, com o código enviado.
 - [x] GitHub Pages ligado (Source: **GitHub Actions**).
-- [x] Tag `v1.0.0` publicada e o instalador anexado à release.
-- [ ] Página abrindo no link e o botão de download apontando para o instalador.
-- [ ] Os trechos `[...]` preenchidos ou apagados.
-- [ ] Prévia do link conferida, por exemplo no [Post Inspector do LinkedIn](https://www.linkedin.com/post-inspector/), para a imagem do Open Graph aparecer.
+- [x] Release publicada com o instalador (a mais recente é a `v1.0.2`, que corrige o mini painel nos cantos e embaixo da barra de tarefas).
+- [x] Página abrindo no link, e o botão de download levando à página de versões, de onde o instalador é baixado.
+- [x] Sem o caso real por enquanto (decisão do dono); o trecho para contá-lo foi tirado.
+- [x] Tags Open Graph no ar: título, descrição e imagem 1200 × 630 respondendo.
+- [ ] Prévia do link conferida no próprio LinkedIn, por exemplo no [Post Inspector do LinkedIn](https://www.linkedin.com/post-inspector/), para a imagem do Open Graph aparecer.
