@@ -64,9 +64,11 @@ internal sealed class WebViewHost
         core.Settings.IsStatusBarEnabled = false;
         // Ctrl + wheel and Ctrl + +/- would zoom the page alone; the mini panel asks the host to scale the window instead.
         core.Settings.IsZoomControlEnabled = false;
+        var navigations = new TargetNavigation();
+        core.NavigationStarting += (_, e) => navigations.Started(e.NavigationId, e.Uri);
         core.NavigationCompleted += (_, e) =>
         {
-            if (!e.IsSuccess && e.WebErrorStatus != CoreWebView2WebErrorStatus.OperationCanceled)
+            if (navigations.IsDashboardDown(e.NavigationId, e.IsSuccess, e.WebErrorStatus, _target))
             {
                 core.NavigateToString(_offlinePage.Value);
                 _retryTimer.Start();

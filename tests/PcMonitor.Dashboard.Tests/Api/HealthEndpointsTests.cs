@@ -18,7 +18,7 @@ public sealed class HealthEndpointsTests
 
         var health = await HealthOf(factory);
 
-        health.ShouldBe(new HealthResponse("ok", "1.0.2", StorageState.Missing));
+        health.ShouldBe(new HealthResponse("ok", "1.0.3", StorageState.Missing));
     }
 
     [Fact]
